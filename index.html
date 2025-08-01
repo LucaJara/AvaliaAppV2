@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="imagens/favicon.ico" type="image/x-icon">
+  <title>Avalia App - Início</title>
+  <link rel="stylesheet" href="style.css">
+  <script>navigator.serviceWorker.register("sw.js")</script> 
+  <link rel="manifest" href="manifest.json">
+</head>
+
+
+<body>
+  
+<div id="header">
+  <img id="logo-header" alt="header logo" src="logo192.png">
+  <h1>Avalia App</h1>
+</div>  
+
+<div id="feedbackDialog" class="dialog">
+  <p>Deseja enviar um feedback adicional?</p>
+  <div class="button-group">
+    <button id="feedbackSim" class="button">Sim</button>
+    <button id="feedbackNao" class="button">Não</button>
+  </div>
+</div>
+
+<div id="retomarDialog" class="dialog" style="display:none;">
+  <div class="dialog-content">
+    <h2>Retomar Avaliação?</h2>
+    <p>Existe uma avaliação em andamento para <span id="eventoNome"></span>.<br>Deseja retomar?</p>
+    <div class="dialog-buttons">
+      <button id="retomarSim" class="button">Sim</button>
+      <button id="retomarNao" class="button">Não</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="container">
+  <div>
+    <img id="logo"  alt="Logo" src="/imagens/ufms.png">
+  </div>
+  <input type="text" id="nomeEvento" class="texto" placeholder="Digite o nome do evento/ação/serviço a ser avaliado">
+  <input type="text" id="responsavelEvento" class="texto" placeholder="Digite o nome do responsável">
+  <input type="text" id="instituicaoEnsino" class="texto" placeholder="Digite a instituição de ensino">
+  <input type="file" id="uploadImagem" accept="image/*">
+  <div id="botao-inicio">
+    <label for="uploadImagem" class="button">Selecionar Logo</label>
+    <button id="iniciarBtn" class="button">Iniciar Avaliação</button>
+    <button id="limparBtn" class="button">Limpar Dados</button>
+  </div>
+</div>
+
+<div id="avaliacao" style="display: none; position: relative;">
+  <button id="fullscreenBtn">Tela Cheia</button>
+  <img id="logo" alt="Logo" src="/imagens/ufms.png">
+  <h2 id="tituloAvaliacao"></h2>
+  <div>
+    <img class="opcao" src="imagens/pessimo.png" alt="Péssimo" data-avaliacao="Pessimo">
+    <img class="opcao" src="imagens/ruim.png" alt="Ruim" data-avaliacao="Ruim">
+    <img class="opcao" src="imagens/neutro.png" alt="Neutro" data-avaliacao="Neutro">
+    <img class="opcao" src="imagens/bom.png" alt="Bom" data-avaliacao="Bom">
+    <img class="opcao" src="imagens/otimo.png" alt="Ótimo" data-avaliacao="Otimo">
+  </div>
+
+  <div id="feedbackForm" style="display: none;">
+    <input type="text" id="nomeUsuario" class="texto" placeholder="Seu nome (opcional)">
+    <input type="email" id="emailUsuario" class="texto" placeholder="Seu email (opcional)">
+    <textarea id="comentarioUsuario" class="texto" placeholder="Registre aqui seu elogio, reclamação, sugestão ou outra observação que achar necessário."></textarea>
+    <button id="enviarFeedback" class="button">Enviar Feedback</button>
+  </div>
+
+  <button id="encerrarBtn">Encerrar Avaliação</button>
+</div>
+
+<div id="mensagem" style="display: none;">
+  <p>Agradecemos sua avaliação!</p>
+</div>
+
+<div id="encerramento" style="display: none;">
+  <h2>Encerramento da Avaliação</h2>
+  <button id="downloadResultados" class="button">Download dos Resultados</button>
+<button id="retornarPrincipal" class="button">Retornar ao Início</button>
+</div>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  inicializarElementos();
+  adicionarEventListeners();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,455 @@
+/*importar fonte ufms para documento*/
+@font-face{
+  font-family: "Swis721 Cn BT Roman";
+  src: url("https://db.onlinewebfonts.com/t/ae7d3386a5ced4025c571dd5e56e1d89.eot");
+  src: url("https://db.onlinewebfonts.com/t/ae7d3386a5ced4025c571dd5e56e1d89.eot?#iefix")format("embedded-opentype"),
+      url("https://db.onlinewebfonts.com/t/ae7d3386a5ced4025c571dd5e56e1d89.woff")format("woff"),
+      url("https://db.onlinewebfonts.com/t/ae7d3386a5ced4025c571dd5e56e1d89.woff2")format("woff2"),
+      url("https://db.onlinewebfonts.com/t/ae7d3386a5ced4025c571dd5e56e1d89.ttf")format("truetype"),
+      url("https://db.onlinewebfonts.com/t/ae7d3386a5ced4025c571dd5e56e1d89.svg#Swis721 Cn BT Roman")format("svg");
+  font-style:normal;
+  font-display:swap;
+  font-weight: bolder;
+}
+ 
+
+body{
+  background: #0088B7;
+  font-family: "Swis721 Cn BT Roman";
+  margin: 0;
+  padding: 0;
+}
+
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 80px; 
+}
+
+#logo-header {
+  position: absolute;
+  left: 20px; /* distância da esquerda */
+  height: 60px; 
+}
+
+#header h1 {
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+  font-size: 2rem;
+  color: #FFFFFF;
+}
+
+h2 {
+  color: #0088B7;
+}
+
+/* Container principal */
+#container  {
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 1.5%;
+  justify-content: flex-start;
+  background-color: #FFFFFF;
+  width: 90%;
+  height: 500px;
+  margin: 1rem auto;
+  box-sizing: border-box;
+  max-width: 900px;
+  padding: 1.5rem;
+}
+
+/* Logo */
+#logo {
+  padding-top: 1%;
+  width: 100%; 
+  height: 120px; 
+  object-fit: contain; 
+  max-width: 300px; 
+}
+
+/* Campos de texto */
+.texto {
+  font-size: 18px;
+  box-sizing: border-box;
+  border: 1.5px solid #0088B7;
+  color:#0088B7;
+  border-radius: 6px;  
+  gap: 10px;
+  width: calc(100% - 100px);
+  padding: 0.6rem;
+  margin: 0.3rem 0;
+  background-color: #FFFFFF;
+}
+
+textarea.texto {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Botões */
+.button {
+  padding: 12px 60px;
+  background: #3592CB;
+  border-radius: 4px;
+  color:#FFFFFF;
+  border: none;
+  cursor: pointer;
+  margin: 3px;
+  transition: background-color 0.3s;
+  font-size: 16px;
+}
+
+.button:hover {
+  background-color: #2980b9;
+}
+
+#limparBtn {
+  background-color: #e74c3c;
+}
+
+#limparBtn:hover {
+  background-color: #c0392b;
+}
+
+#botao-inicio {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Tela de avaliação */
+#avaliacao  {
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 1.5%;
+  justify-content: flex-start;
+  background-color: #FFFFFF;
+  width: 90%;
+  height: auto;
+  margin: 1rem auto;
+  box-sizing: border-box;
+  max-width: 900px;
+  padding: 1.5rem;
+  position: relative;
+}
+
+#avaliacao h2 {
+  margin-bottom: 0.5rem;
+}
+
+#fullscreenBtn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  opacity: 0; 
+  background: none;
+  border: none;
+  color: #3498db;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+#encerrarBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  opacity: 100; 
+  padding: 5px 5px;
+  background: #3592CB;
+  border-radius: 4px;
+  color:#FFFFFF;
+  border: none;
+  cursor: pointer;
+}
+
+/* Container dos ícones de avaliação */
+#avaliacao > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+img.opcao {
+  width: 120px;
+  height: 120px;
+  margin: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border-radius: 8px;
+}
+
+img.opcao:hover {
+  transform: scale(1.1);
+}
+
+/* Formulário de feedback */
+#feedbackForm {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 1rem auto; /* centraliza e remove espaço superior */
+  padding: 0.5rem;         /* Reduz o padding */
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+#feedbackForm .texto,
+#feedbackForm textarea {
+  font-size: 14px;         /* Reduz o tamanho da fonte */
+  padding: 0.4rem;         /* Reduz o padding interno */
+  width: 100%;             /* Garante que ocupa toda a largura do form */
+  margin: 0.2rem 0;        /* Reduz o espaçamento vertical */
+  box-sizing: border-box;
+}
+
+#feedbackForm button {
+  font-size: 14px;         /* Reduz o tamanho da fonte do botão */
+  padding: 8px 24px;       /* Reduz o padding do botão */
+}
+
+/* Mensagem de agradecimento */
+#mensagem {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 20px;
+  border-radius: 5px;
+  display: none;
+  z-index: 1000;
+}
+
+/* Tela de encerramento */
+#encerramento {
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 2%;
+  justify-content: flex-start;
+  background-color: #FFFFFF;
+  width:100%;
+  height: auto;
+  margin: auto;
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+#encerramento h2 {
+  margin-bottom: 1.5rem;
+  color: #0088B7;
+}
+
+#encerramento p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  button {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+  
+  #container, #avaliacao, #encerramento {
+    margin: 1rem;
+    padding: 1rem;
+    height: auto;
+    min-height: 500px;
+  }
+
+  img.opcao {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .texto {
+    font-size: 18px;
+    width: calc(100% - 50px);
+  }
+  
+  .button {
+    padding: 12px 60px;
+  }
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#mensagem {
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Estilos para o diálogo de feedback */
+#feedbackDialog {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+}
+
+#feedbackDialog p {
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+#feedbackDialog button {
+  padding: 8px 20px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+#simFeedback {
+  background-color: #3498db;
+  color: white;
+}
+
+#naoFeedback {
+  background-color: #e74c3c;
+  color: white;
+}
+
+#simFeedback:hover {
+  background-color: #2980b9;
+}
+
+#naoFeedback:hover {
+  background-color: #c0392b;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.form-group input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.status-conexao {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.status-conexao.online {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.status-conexao.offline {
+  background-color: #f44336;
+  color: white;
+}
+
+.status-conexao.checking {
+  background-color: #FFC107;
+  color: black;
+}
+
+#retomarDialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialog-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.dialog-content h2 {
+  margin-top: 0;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  z-index: 2000;
+  min-width: 300px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+#retomarSim {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#retomarNao {
+  background-color: #f44336;
+  color: white;
+}
+
+#uploadImagem {
+  display: none; 
+}
